@@ -1,0 +1,9 @@
+sale_id,sale_date,customer_id,product_id,quantity,unit_price,original_sale_date,reject_reason
+S011,2026-03-03,C002,P099,1,90.0,2026-03-03,unknown_product
+S012,2026-03-08,C010,P004,0,120.0,2026-03-08,invalid_quantity
+S013,2026-03-11,C003,P002,-2,50.0,2026-03-11,invalid_quantity
+S014,2026-03-15,,P006,1,45.0,2026-03-15,unknown_customer
+S016,2026-03-22,C011,P008,1,220.0,2026-03-22,unknown_customer
+S017,2026-03-25,C004,P003,2,,2026-03-25,missing_price
+S019,,C005,P002,2,50.0,2026-04-31,invalid_date
+S020,2027-01-10,C009,P004,1,120.0,2027-01-10,future_date

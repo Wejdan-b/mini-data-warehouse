@@ -1,0 +1,11 @@
+customer_id,customer_name,email,phone_number,city
+C001,Sara Alharbi,sara.h@example.com,0551234567,Jeddah
+C002,Noura Alotaibi,noura.o@example.com,0552345678,Riyadh
+C003,Reem Alghamdi,reem.g@example.com,0553456789,Jeddah
+C004,Fahad Alqahtani,fahad.q@example.com,0554567890,Dammam
+C005,Abdullah Alshehri,,0555678901,Riyadh
+C006,Lama Alzahrani,,0556789012,Jeddah
+C007,Maha Almutairi,maha.m@example.com,0557890123,Unknown
+C008,Khalid Alanazi,khalid.a@example.com,0558901234,Riyadh
+C009,Hind Aldosari,hind.d@example.com,0559012345,Makkah
+C010,Omar Alsubaie,omar.s@example.com,0555012345,Dammam

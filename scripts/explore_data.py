@@ -1,0 +1,52 @@
+import pandas as pd
+# ===== customers =====
+customers = pd.read_csv("data/raw/customers.csv", dtype={"phone_number": str})
+
+print(customers)
+print(customers.shape)
+customers.info()
+print("null rows:",customers.isnull().sum())
+print("Duplicate rows:", customers.duplicated().sum())
+print(customers["city"].value_counts())
+print("Invalid phones:")
+print(customers[customers["phone_number"].str.len() != 10])
+print("Invalid emails:")
+print(customers[~customers["email"].str.contains(".com", regex=False, na=False)])
+print("Cities after standardizing:")
+print(customers["city"].str.strip().str.title().value_counts())
+
+# ===== Products =====
+products = pd.read_csv("data/raw/products.csv")
+
+print(products)
+print(products.shape)
+products.info()
+print("null rows:",products.isnull().sum())
+print("Duplicate rows:", products.duplicated().sum())
+print("Category values:")
+print(products["category"].value_counts())
+print("Category after standardizing:")
+print(products["category"].str.strip().str.title().value_counts())
+print("Invalid price:")
+print(products[products["price"] <= 0])
+
+# ===== sales =====
+sales = pd.read_csv("data/raw/sales.csv")
+
+print("Missing values per column:")
+print(sales.isnull().sum())
+print("Missing unit price:")
+print(sales[sales["unit_price"].isnull()])
+print("Duplicate sale_id:")
+print(sales[sales.duplicated(subset=["sale_id"])])
+sale_dates = pd.to_datetime(sales["sale_date"], format="%Y-%m-%d", errors="coerce")
+print("Future dates:")
+print(sales[sale_dates > pd.Timestamp.today()])
+print("Invalid dates:")
+print(sales[sale_dates.isnull()])
+print("Unknown customers:")
+print(sales[~sales["customer_id"].isin(customers["customer_id"])])
+print("Unknown products:")
+print(sales[~sales["product_id"].isin(products["product_id"])])
+print("Invalid quantity:")
+print(sales[sales["quantity"] <= 0])
